@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8" />
+    <title>CSRD Form - Mwaliko wa Harusi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0b1a36 0%, #1a2a4a 50%, #0b1a36 100%);
+            font-family: 'Playfair Display', serif;
+            color: goldenrod;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            animation: backgroundFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .card {
+            max-width: 90vw;
+            max-height: 90vh;
+            width: 600px;
+            height: 500px;
+            margin: auto;
+            padding: 30px;
+            background: linear-gradient(145deg, rgba(11, 26, 54, 0.95), rgba(26, 42, 74, 0.95));
+            position: relative;
+            border-radius: 25px;
+            border: 3px solid gold;
+            box-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.6),
+                inset 0 0 30px rgba(255, 215, 0, 0.1);
+            overflow: hidden;
+            transform: scale(0.8) rotateY(-15deg);
+            opacity: 0;
+            animation: cardEntrance 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                transform: scale(0.8) rotateY(-15deg) translateY(50px);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotateY(0deg) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Border glow effect */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, gold, #ffd700, #ffed4e, gold);
+            border-radius: 25px;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+                opacity: 0.8;
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(255, 215, 0, 1);
+                opacity: 1;
+            }
+        }
+
+        /* Background overlay */
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('./images/image_background.JPG');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: 0;
+            border-radius: 25px;
+        }
+
+        .card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: center;
+            font-size: 2.5rem;
+            color: gold;
+            font-family: 'Great Vibes', cursive;
+            text-shadow: 2px 2px 8px rgba(255, 215, 0, 0.8);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(-30px);
+            animation: slideDown 1s ease forwards 0.5s;
+        }
+
+        @keyframes slideDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content {
+            text-align: center;
+            line-height: 1.6;
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 1s ease forwards 1s;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .recipient-box {
+            color: gold;
+            width: 100%;
+            margin: 15px auto;
+            padding: 12px 15px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            min-height: 40px;
+            border-radius: 15px;
+            font-family: 'Great Vibes', cursive;
+            text-align: center;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: recipientFloat 3s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        .recipient-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            animation: recipientShine 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .recipient-box:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: gold;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        @keyframes recipientFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        @keyframes recipientShine {
+            0% {
+                left: -100%;
+            }
+            50% {
+                left: 100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .highlight {
+            font-size: 2.2rem;
+            color: gold;
+            font-family: 'Great Vibes', cursive;
+            text-shadow: 2px 2px 8px rgba(255, 215, 0, 0.8);
+            display: block;
+            margin: 10px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .form-section {
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 1s ease forwards 1.5s;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: gold;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: gold;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: gold;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 215, 0, 0.6);
+        }
+
+        .follow-button {
+            background: linear-gradient(45deg, gold, #ffd700);
+            color: #0b1a36;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .follow-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .follow-button:hover::before {
+            left: 100%;
+        }
+
+        .follow-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+            background: linear-gradient(45deg, #ffd700, gold);
+        }
+
+        .follow-button:active {
+            transform: translateY(0);
+        }
+
+        /* Floating flowers animation */
+        .flowers-top, .flowers-bottom {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0;
+            animation: flowerFadeIn 2s ease forwards 2s;
+        }
+
+        .flowers-top {
+            top: -30px;
+            left: -30px;
+            width: 100px;
+            animation: flowerFadeIn 2s ease forwards 2s, float 6s ease-in-out infinite 4s;
+        }
+
+        .flowers-bottom {
+            bottom: -30px;
+            right: -30px;
+            width: 120px;
+            animation: flowerFadeIn 2s ease forwards 2s, float 6s ease-in-out infinite reverse 4s;
+        }
+
+        @keyframes flowerFadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .card {
+                width: 95vw;
+                height: 90vh;
+                padding: 20px;
+            }
+            
+            .header {
+                font-size: 2rem;
+            }
+            
+            .highlight {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .card {
+                height: 95vh;
+                padding: 15px;
+            }
+            
+            .header {
+                font-size: 1.8rem;
+                margin-bottom: 10px;
+            }
+            
+            .content {
+                font-size: 13px;
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Toast notification */
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: linear-gradient(45deg, #e67600, #ff8c00);
+            padding: 15px 25px;
+            border-radius: 25px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 5px 20px rgba(230, 118, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(30px) scale(0.8);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 9999;
+        }
+
+        #toast.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="./images/leftAngleTop_flower.png" alt="flower-top" class="flowers-top" />
+        <img src="./images/bottom-flower.png" alt="flower-bottom" class="flowers-bottom" />
+
+        <div class="header">CSRD Form</div>
+        
+        <!-- Navigation Buttons -->
+        <div style="position: absolute; top: 20px; right: 20px; display: flex; gap: 10px;">
+            <a href="dashboard.html" style="text-decoration: none;">
+                <button style="background-color: gold; color: #0b1a36; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 12px;">
+                    <i class="fas fa-cog"></i> Dashibodi
+                </button>
+            </a>
+            <a href="card.html" style="text-decoration: none;">
+                <button style="background-color: rgba(255, 215, 0, 0.2); color: gold; border: 1px solid gold; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 12px;">
+                    <i class="fas fa-envelope"></i> Mwaliko
+                </button>
+            </a>
+        </div>
+
+        <div class="content">
+            Familia ya <strong>Mr & Mrs Natalis Mataba</strong> wa Maswa Simiyu wanayo furaha kukutaarifu/kuwataarifu <br />
+            <div class="recipient-box" id="inviteeName">_</div>
+            Kuwa binti yao mpendwa <br />
+            <span class="highlight">Ester Michal Mbaga</span><br />
+            Anatarajia kufunga ndoa takatifu tarehe <strong>15/11/2025</strong> Dar es Salaam.<br />
+            Hivyo ukiwa ndugu jamaa na rafiki wa karibu na familia hii, <br />
+            tunaomba mchango wako wa hali na mali kuhakikisha shughuli hii inafanikiwa.
+        </div>
+
+        <div class="form-section">
+            <div class="form-group">
+                <label for="name">Jina Kamili:</label>
+                <input type="text" id="name" placeholder="Andika jina lako kamili" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="relationship">Uhusiano na Familia:</label>
+                <select id="relationship" required>
+                    <option value="">Chagua uhusiano</option>
+                    <option value="ndugu">Ndugu</option>
+                    <option value="jamaa">Jamaa</option>
+                    <option value="rafiki">Rafiki</option>
+                    <option value="mgeni">Mgeni</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="attendance">Utafika Harusi?</label>
+                <select id="attendance" required>
+                    <option value="">Chagua jibu</option>
+                    <option value="yes">Ndiyo, nitaenda</option>
+                    <option value="no">Hapana, sitakwenda</option>
+                    <option value="maybe">Labda</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="guests">Idadi ya Wageni:</label>
+                <input type="number" id="guests" min="0" max="5" placeholder="0-5" value="1">
+            </div>
+            
+            <button class="follow-button" onclick="submitForm()">
+                <i class="fas fa-heart"></i> Fuata
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" onclick="hideToast()">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Get invitee name from URL
+        const hasParams = new URLSearchParams(window.location.hash.slice(1));
+        const encodedName = hasParams.get('invitee');
+        const inviteeName = document.getElementById('inviteeName');
+
+        // Function to set invitee name with enhanced display
+        function setInviteeName(name) {
+            if (name && name !== '_') {
+                inviteeName.textContent = name;
+                inviteeName.style.animation = 'recipientFloat 3s ease-in-out infinite';
+                inviteeName.style.color = 'gold';
+                inviteeName.style.textShadow = '0 0 15px rgba(255, 215, 0, 0.8)';
+            } else {
+                inviteeName.textContent = '_';
+                inviteeName.style.animation = 'none';
+                inviteeName.style.color = 'gold';
+                inviteeName.style.textShadow = 'none';
+            }
+        }
+
+        if (encodedName) {
+            try {
+                setInviteeName(atob(encodedName));
+            } catch {
+                setInviteeName('_');
+            }
+        }
+
+        // Form submission
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            const relationship = document.getElementById('relationship').value;
+            const attendance = document.getElementById('attendance').value;
+            const guests = document.getElementById('guests').value;
+
+            if (!name || !relationship || !attendance) {
+                showToast("Tafadhali jaza sehemu zote muhimu");
+                return;
+            }
+
+            // Here you would typically send data to server
+            const formData = {
+                invitee: inviteeName.textContent,
+                name: name,
+                relationship: relationship,
+                attendance: attendance,
+                guests: guests,
+                timestamp: new Date().toISOString()
+            };
+
+            console.log('Form submitted:', formData);
+            showToast("Asante! Taarifa zako zimepokelewa");
+            
+            // Clear form
+            document.getElementById('name').value = '';
+            document.getElementById('relationship').value = '';
+            document.getElementById('attendance').value = '';
+            document.getElementById('guests').value = '1';
+        }
+
+        // Toast notification
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimeout;
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 4000);
+        }
+
+        function hideToast() {
+            toast.classList.remove('show');
+        }
+
+        // Add enter key support for form submission
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitForm();
+            }
+        });
+
+        // Add smooth scrolling prevention
+        document.addEventListener('wheel', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>
+
+
+
+
